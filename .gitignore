@@ -1,0 +1,5 @@
+build/
+*.o
+spot32
+spot32-pkce
+.env
