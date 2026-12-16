@@ -35,8 +35,8 @@ curl -s -H "Authorization: Bearer $SPOTIFY_TOKEN" \
 - `include/libspot32/{core,api,parse,config,ui}/` - public headers
 - `src/{core,api,parse,config,ui}/` - implementation
 - `tools/`, `tests/`, `docs/`
-- Root configs: `spot32.toml`, `spot32.yaml`, `spot32.json`,
-  `spot32.ini`, `.env.example`
+- Root tool configs: `.clang-format`, `.clang-tidy`,
+  `.editorconfig`, `.gitattributes`, `.env.example`
 - CLI wrappers in 5 languages: `examples/{python,go,rust,javascript,shell}/`
 
 ## License
