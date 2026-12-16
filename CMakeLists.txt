@@ -1,0 +1,30 @@
+cmake_minimum_required(VERSION 3.16)
+project(libspot32 VERSION 0.1.0 LANGUAGES C)
+set(CMAKE_C_STANDARD 11)
+set(CMAKE_C_STANDARD_REQUIRED ON)
+if(NOT CMAKE_BUILD_TYPE)
+  set(CMAKE_BUILD_TYPE Release)
+endif()
+add_library(spot32
+  src/core/encode.c
+  src/api/request.c
+  src/parse/json.c
+  src/config/config.c
+  src/ui/tui.c)
+target_include_directories(spot32 PUBLIC include)
+if(MSVC)
+  target_compile_options(spot32 PRIVATE /W4)
+else()
+  target_compile_options(spot32 PRIVATE -Wall -Wextra -Wpedantic)
+endif()
+add_executable(spot32-cli tools/spot32.c)
+set_target_properties(spot32-cli PROPERTIES OUTPUT_NAME spot32)
+target_link_libraries(spot32-cli PRIVATE spot32)
+add_executable(spot32-pkce tools/spot32-pkce.c)
+target_link_libraries(spot32-pkce PRIVATE spot32)
+enable_testing()
+add_executable(test_spot32 tests/test_spot32.c)
+target_link_libraries(test_spot32 PRIVATE spot32)
+add_test(NAME spot32 COMMAND test_spot32)
+install(TARGETS spot32 spot32-cli spot32-pkce)
+install(DIRECTORY include/ DESTINATION include)
