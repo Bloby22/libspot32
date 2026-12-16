@@ -1,9 +1,0 @@
-* text=auto eol=lf
-*.c text linguist-detectable=true
-*.h text linguist-detectable=true
-*.md text
-*.sh text eol=lf
-*.py text
-*.go text
-*.rs text
-*.mjs text
