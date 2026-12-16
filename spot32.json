@@ -1,7 +1,0 @@
-{
-  "client_id": "",
-  "redirect_uri": "http://127.0.0.1:8888/callback",
-  "device_id": "",
-  "market": "CZ",
-  "volume": 50
-}
